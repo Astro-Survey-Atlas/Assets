@@ -1,6 +1,6 @@
 # Assets 当前交接
 
-更新：2026-11-16。只记录当前状态、待办和验证边界；文档入口见 [docs/README.md](docs/README.md)，
+更新：2026-12-07。只记录当前状态、待办和验证边界；文档入口见 [docs/README.md](docs/README.md)，
 跨仓库职责见 [docs/boundaries.md](docs/boundaries.md)。部署时间线、旧实施计划和历史发布从 Git 与
 [docs/releases/](docs/releases/) 查，不要把历史的“当前”当作今天的操作指令。
 
@@ -11,14 +11,29 @@
 
 ## 当前状态
 
-- 代码版本 **0.0.13**（`package.json`、lockfile、`Chart.yaml`、`values.yaml` 默认 tag、`server/server.ts` health 五处同步）。
+- 代码版本 **0.0.28**，72602 已部署（Helm rev 33，两个 Deployment 镜像均为 `code-v0.0.28`）。版本同步文件以文末“发版与验证约定”为准。
 - sky-globe 固定 **v0.1.4**（codeload tag）；修改共享组件先在 `~/Repo/sky-globe` 发 tag，再升级 Assets 与 Workspace。
-- 仅维护 72602 prod：<https://astro.assets.72602.space/>。最近一次文档记录的线上版本为 0.0.12 / Helm rev 17，
-  之后的提交（SPHEREx、Euclid MOC 等）是否已部署，以 `helm list` 与 `/api/v1/healthz` 为准。
+- 仅维护 72602 prod：<https://astro.assets.72602.space/>。线上版本以 `helm list` 与 Deployment 镜像 tag 为准；`/healthz` 的 `version` 来自 `server/server.ts` 的硬编码；0.0.26–0.0.28 发版漏改，线上仍显示 0.0.25，源码已改为 0.0.28，随下一次发版才会生效。发版必须同步这第五处。
 - zjlab dev 自 2026-11-08 起不再维护。GCP 部署尚未开始，见下方待办。
 - 当前项目处于开发阶段，没有真实用户；可直接提交，仍需显式 staging，见 [CLAUDE.md](CLAUDE.md)。
 
-## 待办（按优先级）
+## 当前清单（2026-12-07，唯一有效；状态：已合入 / 隔离验证 / 线上验证）
+
+已完成：0.0.25 公开端与管理台验收（线上验证，`scripts/ui-0025-acceptance-browser.py`）；真实重合区下载计划基线（隔离验证，仅匿名预览，`scripts/download-plan-baseline.ts`）；NEW 徽标显示在 `/surveys/`（线上验证）；巡天名称/描述回退到 `src/surveys/survey-catalog.json`（线上验证，0.0.28）。SPHEREx DR1 未合并的 7 个文件已备份到 `~/.local/share/astro-assets-recovery/spherex-dr1-worktree-20261129/`（含 SHA256SUMS），原工作树 `.claude/worktrees/agent-af5522c6ca4e5ff93` 仍保留，不删。
+
+未做（各自独立决定、独立授权）：
+1. **SPHEREx DR1 文件索引**：把备份的 7 个文件移植到当前主线，隔离建候选；读文件头前核对 206 与 Content-Range 并限制字节数；12,288 个 O5 单元只是代码预期，不是已验收库存；重跑下载计划基线。生产导入/激活另行授权。
+2. **Roman**：公开缩略图缺 `site/public/surveys/roman.png`（404 时会隐藏缩略图）；面积口径解释（HLWAS Wide 锁定 MOC 3354.3979 deg² 对目录 3434.5994；GBTDS 3.6186/5.3505；GPS 808.1791/915.4595），标明“计划/模拟，非实测”。
+3. **Euclid DR1 Foundation** Wide/Deep 文件索引（先找权威 Tile 清单，无则保持 entrypoint-only）；AKARI FIS、Legacy Surveys DR1–DR10、DESI DR1 redrock 逐项评估。
+4. **A1 恢复演练**（空环境按 `scripts/content-archive.ts`、`restoreNativeFile` 还原并比对）；**A2 sourceTier**：142 个产品中 42 个缺标签（Legacy 20、HSC 7、Pan-STARRS 7），不能分级的显示“未核实”，不下线产品。
+5. 公开体验浏览器基线（桌面拖动、冷缓存字体与首屏、反查时延、大区域分页、429 冷却）；管理台重复写入口与服务端 SaaS 写边界（SaaS 模式目前只是前端置灰，无服务端 409）。
+6. 来源监控调度与告警（见下方旧待办 1）、IPHAS QC、ZTF DR7 冻结清单。
+7. 暂缓：最小下载集、订阅/支付、后端证据导入与状态机合并、zjlab 迁移、GCP 部署。
+8. 需单独授权才能做：生产公告写入测试（建 1 条带唯一标识的、只删该 ID）；真实 Key 的完整分页反查；任何生产索引导入或激活。
+
+下方“待办（按优先级）”写于 11-16，仅作背景，以本清单为准。
+
+## 待办（按优先级，2026-11-16 旧记录）
 
 **2026-11-17 起的路线图见 [docs/roadmap-20261117.md](docs/roadmap-20261117.md)**：A 组数据可信与可用（数据保护实证、产品可信度分级、性能验收、访问者功能、管理台）→ B 组 API 文档与订阅支付 → C 组补充巡天与 Aladin/HiPS 索引；后端重构（证据导入合并、状态机合一、版本轴合一、SaaS 只读模式、zjlab 生产迁移）已完整记录并后置。以下为此前待办。
 

@@ -75,8 +75,9 @@ helm upgrade astro-survey-atlas-assets-72602 ./astro-survey-atlas-assets-*.tgz \
 # Health检查
 curl -sf https://astro.assets.72602.space/healthz | jq '.version'
 
-# Catalog API
-curl -sf https://astro.assets.72602.space/api/v1/catalog | jq '.surveys | length'
+# 巡天数与图层数（旧 /api/v1/catalog 已是 404）
+curl -sf https://astro.assets.72602.space/api/v1/surveys | jq '.surveys | length'
+curl -sf https://astro.assets.72602.space/api/v1/coverage/catalog | jq '.layers | length'
 
 # Pod状态
 kubectl -n astro-survey-atlas-assets-72602 get pods
