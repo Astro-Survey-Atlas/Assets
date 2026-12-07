@@ -99,7 +99,7 @@ export async function loadPublicState(catalog: LoadedCatalog, sourceMetadataRoot
   mocProjections: ReadonlyMap<string, ReadonlyMap<number, number[]>>;
 }) {
   const surveyColors = await loadSurveyColors(catalog.root);
-  const surveyMeta = await loadSurveyMeta(catalog.root);
+  const surveyMeta = await loadSurveyMeta(sourceMetadataRoot);
   const sourceUnitKinds = await loadSourceUnitKinds(sourceMetadataRoot);
   const snapshot: ApprovedRelease = await readApprovedRelease(catalog.root);
   const products = snapshot.products.filter(p => !isDeniedSurvey(p.content.surveyId));
