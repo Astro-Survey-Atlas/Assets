@@ -44,6 +44,9 @@ async function loadSurveyMeta(root: string): Promise<Map<string, SurveyCatalogMe
   }
 }
 
+/** Approved content may carry the raw id as a "name"; that is a placeholder, not an editorial value. */
+const realText = (value: string | undefined, id: string): string | undefined => value?.trim() && value.trim().toLowerCase() !== id.toLowerCase() ? value : undefined;
+
 function productIdentity(surveyId: string, releaseId: string, product: string): string {
   return `${surveyId}\u0000${releaseId}\u0000${product}`;
 }
@@ -193,13 +196,13 @@ export async function loadPublicState(catalog: LoadedCatalog, sourceMetadataRoot
     const surveyModalities = [...new Set([...declaredModalities, ...productModalities])];
     const releases=[...new Set(selected.map(p=>p.content.releaseId))].map(releaseId=>{
       const group=selected.filter(p=>p.content.releaseId===releaseId),r=group[0]!.content.publicRelease;
-      return {id:releaseId,label:r?.label??surveyMeta.get(surveyId)?.releaseLabels.get(releaseId)??releaseId,kind:r?.kind??"release",modalities:[...new Set(group.map(p=>(p.content.modality??"catalog") as PublicSurveyModality))],releasedYear:r?.releasedYear,products:group.map(p=>{
+      return {id:releaseId,label:realText(r?.label,releaseId)??surveyMeta.get(surveyId)?.releaseLabels.get(releaseId)??releaseId,kind:r?.kind??"release",modalities:[...new Set(group.map(p=>(p.content.modality??"catalog") as PublicSurveyModality))],releasedYear:r?.releasedYear,products:group.map(p=>{
         const c=p.content,l=p.geometry?layers.get(p.geometry.layerId):undefined;
         return {productId:p.productId,name:c.publicDisplayName??c.name,modality:(c.modality??"catalog") as PublicSurveyModality,status:l?"acquired" as const:"awaiting_geometry" as const,description:c.publicDescription??c.name,sourceUrl:l?`/api/v1/coverage/layers/${l.layerId}/moc.fits`:"",dataOrigin:c.dataOrigin,sourceTier:c.sourceTier,
           ...(l?{coverage:{layerId:l.layerId,availableOrders:l.availableOrders,overviewOrder:l.overviewOrder,maxOrder:l.maxOrder}}:{})};
       })};
     });
-    surveys.push({id:surveyId,name:meta?.name??surveyMeta.get(surveyId)?.name??surveyId,mission:meta?.mission??surveyMeta.get(surveyId)?.mission??surveyId,description:meta?.description??surveyMeta.get(surveyId)?.description??"",color:surveyColors.get(surveyId)??meta?.color??"#376b9b",modalities:surveyModalities,releases,imageUrl:`/surveys/${surveyId}.png`,statistics:{publicProducts:selected.length,acquired:selected.filter(p=>p.geometry).length,overviewOnly:0,awaitingGeometry:selected.filter(p=>p.geometry).length,notApplicable:0,footprintCells:footprints.filter(f=>f.surveyId===surveyId).reduce((s,f)=>s+f.pixels.length,0)},assets:assets.filter(a=>a.surveyId===surveyId)});
+    surveys.push({id:surveyId,name:realText(meta?.name,surveyId)??surveyMeta.get(surveyId)?.name??surveyId,mission:realText(meta?.mission,surveyId)??surveyMeta.get(surveyId)?.mission??surveyId,description:(meta?.description?.trim() ? meta.description : undefined)??surveyMeta.get(surveyId)?.description??"",color:surveyColors.get(surveyId)??meta?.color??"#376b9b",modalities:surveyModalities,releases,imageUrl:`/surveys/${surveyId}.png`,statistics:{publicProducts:selected.length,acquired:selected.filter(p=>p.geometry).length,overviewOnly:0,awaitingGeometry:selected.filter(p=>p.geometry).length,notApplicable:0,footprintCells:footprints.filter(f=>f.surveyId===surveyId).reduce((s,f)=>s+f.pixels.length,0)},assets:assets.filter(a=>a.surveyId===surveyId)});
   }
   const index:PublicSurveyIndex={schemaVersion:1,generatedAt:snapshot.generatedAt,surveys,sharedAssets:assets.filter(a=>!a.surveyId)};
   return {snapshot,records,geometry,mocProjections,coverage,footprints,index,catalog:publicCatalog};
