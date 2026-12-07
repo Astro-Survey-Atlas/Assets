@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight, ExternalLink, FileCode2, GitBranch, Home, Search
 import { byId } from "../src/dom.js";
 import { locale, mountLocaleControls, t } from "../src/i18n.js";
 import { mountSiteChrome } from "../src/site-chrome.js";
+import { activeNewSurveyIds, fetchPromos } from "../src/promos.js";
 import { surveyColorFor } from "@astro-survey-atlas/sky-globe";
 
 interface Asset { label: string; downloadName: string; downloadUrl: string; sha256: string; sizeBytes: number; releaseId?: string; product?: string; surveyId?: string }
@@ -119,6 +120,12 @@ function renderModalityFilter(): void {
   }));
 }
 
+let newSurveyIds = new Set<string>();
+void fetchPromos().then((promos) => { newSurveyIds = activeNewSurveyIds(promos); if (newSurveyIds.size && surveys.length) render(); });
+function appendNewBadge(parent: Element, survey: Survey): void {
+  if (newSurveyIds.has(survey.id)) appendText(parent, "span", "NEW", "new-badge");
+}
+
 function render(): void {
   renderModalityFilter();
   const host = byId("resource-surveys");
@@ -141,7 +148,7 @@ function render(): void {
     button.style.setProperty("--survey-color", surveyColor(survey));
     const identity = document.createElement("span");
     identity.className = "surveys-unit-name";
-    appendText(identity, "strong", survey.name.toUpperCase());
+    appendNewBadge(appendText(identity, "strong", survey.name.toUpperCase()), survey);
     appendText(identity, "small", `${survey.releases.length} REL · ${survey.modalities.join(" / ")}`);
     const order = document.createElement("span");
     order.className = "surveys-unit-order";
@@ -171,7 +178,7 @@ function renderDetail(survey: Survey | null): void {
   title.className = "surveys-detail-title";
   appendText(title, "span", survey.name.slice(0, 2).toUpperCase(), "surveys-detail-badge").setAttribute("aria-hidden", "true");
   const names = document.createElement("div");
-  appendText(names, "h3", survey.name.toUpperCase());
+  appendNewBadge(appendText(names, "h3", survey.name.toUpperCase()), survey);
   appendText(names, "small", [survey.mission.toUpperCase(), ...survey.releases.map((release) => release.label)].join(" · "));
   title.append(names);
   const atlas = document.createElement("a");

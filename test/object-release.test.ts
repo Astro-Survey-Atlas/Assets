@@ -37,6 +37,13 @@ test("legacy archive transitions to object publication without uploading unchang
   const state = await loadPublicState(await loadCatalog(path.join(f.base,"clean-install/current")));
   assert.equal(state.records.size,1);
   assert.equal(state.geometry.get(f.layerId)?.revision,f.moc.revision);
+  // Survey names fall back to the editorial catalog, never the raw id, when product content has no publicSurvey.
+  const editorial = JSON.parse(await readFile(path.join(process.cwd(),"src/surveys/survey-catalog.json"),"utf8")) as {surveys:Array<{id:string;name:string}>};
+  for (const survey of state.index.surveys) {
+    const known = editorial.surveys.find(entry=>entry.id===survey.id);
+    const hasOwnName = [...state.records.values()].some(record=>record.published?.surveyId===survey.id && record.published?.publicSurvey?.name);
+    if (known && !hasOwnName) assert.equal(survey.name,known.name);
+  }
   // Corrupt one immutable member; current stays on the previously installed release.
   const key = uploaded[0]!;
   await writeFile(path.join(f.base,"store",key),"corrupt");
