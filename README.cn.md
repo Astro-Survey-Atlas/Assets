@@ -13,9 +13,9 @@ Assets 是一个按天区查找公开天文数据的开源图册。你可以在�
 
 ## 试一试：DESI 光谱与 Euclid 影像
 
-1. 打开[天球图册](https://astro.assets.72602.space/atlas/)的图层面板，启用
-   **DESI DR1 光谱**和 **Euclid ERO NISP H 影像**。
-2. 按 <kbd>G</kbd> 或点「展开重合」，查看两个覆盖范围的交集。点选高亮区域查看详情。
+1. 打开[天球图册](https://astro.assets.72602.space/atlas/)的图层面板，在 **DESI** 下
+   启用 **DR1 spectra and redshifts**，在 **Euclid** 下启用 **ERO NISP.H**。
+2. 先点一下天球上的空白处，再按 <kbd>G</kbd> 显示重合范围。点选高亮区域查看详情。
 3. 预览这片天区的数据来源；如果有档案入口，可以打开它查看可获取的数据。
 
 浏览覆盖范围和预览来源不需要 API Key。完整来源反查（包括翻页和导出完整的

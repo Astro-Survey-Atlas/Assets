@@ -15,9 +15,10 @@ the original archives.
 ## Try it: DESI spectra + Euclid images
 
 1. In the [Sky Atlas](https://astro.assets.72602.space/atlas/), open the layers
-   panel and enable **DESI DR1 spectra** and **Euclid ERO NISP H imaging**.
-2. Press <kbd>G</kbd> or choose **Overlap** to see where both footprints cover
-   the same sky. Select a highlighted region to inspect it.
+   panel. Under **DESI**, enable **DR1 spectra and redshifts**; under
+   **Euclid**, enable **ERO NISP.H**.
+2. Click an empty spot on the globe, then press <kbd>G</kbd> to show the
+   overlap. Select a highlighted region to inspect it.
 3. Preview the sources for that region. Follow an archive link when one is
    available.
 
