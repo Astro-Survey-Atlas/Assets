@@ -2,9 +2,9 @@
 
 **Which surveys cover your patch of sky, and where can you find their data?**
 
-Assets is an open-source sky atlas for finding public astronomy data by region.
-Compare survey footprints on a single globe, then follow the results back to
-the original archives.
+Assets is an open-source atlas built around an interactive **HEALPix sky globe**.
+Compare public survey footprints cell by cell, see where they overlap, and
+trace a selected region back to its source archives.
 
 [**Explore the live Sky Atlas**](https://astro.assets.72602.space/atlas/) ·
 [Survey directory](https://astro.assets.72602.space/surveys/) ·
@@ -12,12 +12,12 @@ the original archives.
 
 [![Sky Atlas showing DESI and Euclid footprints on a globe, with a sky cell selected](docs/images/home.png)](https://astro.assets.72602.space/atlas/)
 
-## Try it: DESI spectra + Euclid images
+## Try an example: DESI spectra + Euclid images
 
 1. In the [Sky Atlas](https://astro.assets.72602.space/atlas/), open the layers
    panel. Under **DESI**, enable **DR1 spectra and redshifts**; under
    **Euclid**, enable **ERO NISP.H**.
-2. Click an empty spot on the globe, then press <kbd>G</kbd> to show the
+2. Click the globe, then press <kbd>G</kbd> to show the
    overlap. Select a highlighted region to inspect it.
 3. Preview the sources for that region. Follow an archive link when one is
    available.

@@ -2,8 +2,8 @@
 
 **你关心的这片天区，哪些巡天覆盖了？数据又在哪里？**
 
-Assets 是一个按天区查找公开天文数据的开源图册。你可以在同一个天球上
-比较不同巡天的覆盖范围，再从查询结果找到原始档案。
+Assets 是一个以**交互式 HEALPix 天球**为核心的开源图册。你可以逐个天区单元
+比较公开巡天的覆盖范围，查看它们在哪里重合，再追溯到原始档案。
 
 [**打开在线天球图册**](https://astro.assets.72602.space/atlas/) ·
 [巡天目录](https://astro.assets.72602.space/surveys/) ·
@@ -11,11 +11,11 @@ Assets 是一个按天区查找公开天文数据的开源图册。你可以在�
 
 [![天球图册展示 DESI 与 Euclid 的覆盖范围，并选中了一个天区单元](docs/images/home.png)](https://astro.assets.72602.space/atlas/)
 
-## 试一试：DESI 光谱与 Euclid 影像
+## 试用示例：DESI 光谱与 Euclid 影像
 
 1. 打开[天球图册](https://astro.assets.72602.space/atlas/)的图层面板，在 **DESI** 下
    启用 **DR1 spectra and redshifts**，在 **Euclid** 下启用 **ERO NISP.H**。
-2. 先点一下天球上的空白处，再按 <kbd>G</kbd> 显示重合范围。点选高亮区域查看详情。
+2. 先点一下天球，再按 <kbd>G</kbd> 显示重合范围。点选高亮区域查看详情。
 3. 预览这片天区的数据来源；如果有档案入口，可以打开它查看可获取的数据。
 
 浏览覆盖范围和预览来源不需要 API Key。完整来源反查（包括翻页和导出完整的
