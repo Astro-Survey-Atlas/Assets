@@ -1,141 +1,77 @@
 # Astro Survey Atlas · Assets
 
-**See which public sky surveys cover a region, where they overlap, and which
-archive each result comes from.**
+**Which surveys cover your patch of sky, and where can you find their data?**
 
-[![Sky Atlas: DESI and Euclid at HEALPix order 6 with a locked target cell](docs/images/home.png)](https://astro.assets.72602.space/atlas/)
+Assets is an open-source atlas built around an interactive **HEALPix sky globe**.
+Compare public survey footprints cell by cell, see where they overlap, and
+trace a selected region back to its source archives.
 
-[**Open the Sky Atlas**](https://astro.assets.72602.space/atlas/) ·
+[**Explore the live Sky Atlas**](https://astro.assets.72602.space/atlas/) ·
 [Survey directory](https://astro.assets.72602.space/surveys/) ·
-[API reference](https://astro.assets.72602.space/api-docs/) ·
-[Releases](https://astro.assets.72602.space/releases/)
+[Contribute](#contribute) · [中文](README.cn.md)
 
-[中文说明](README.cn.md) · Apache-2.0 · Node ≥ 22
+[![Sky Atlas showing DESI and Euclid footprints on a globe, with a sky cell selected](docs/images/home.png)](https://astro.assets.72602.space/atlas/)
 
----
+## Try an example: DESI spectra + Euclid images
 
-## What it does
+1. In the [Sky Atlas](https://astro.assets.72602.space/atlas/), open the layers
+   panel. Under **DESI**, enable **DR1 spectra and redshifts**; under
+   **Euclid**, enable **ERO NISP.H**.
+2. Click the globe, then press <kbd>G</kbd> to show the
+   overlap. Select a highlighted region to inspect it.
+3. Preview the sources for that region. Follow an archive link when one is
+   available.
 
-- **Coverage.** Turn on survey layers and the sky shows their real HEALPix
-  cells. Pick a cell to see its order, position and the products behind it.
-- **Overlap.** With two or more surveys on, press <kbd>G</kbd> for their strict
-  intersection at a shared order, split into connected regions you can step
-  through and export.
-- **Provenance.** Every result names its native unit (Tile, brick, partition,
-  target or observation ID), the snapshot hash it came from, and whether it is
-  `exact`, `estimated`, `entrypoint-only` or `truncated`.
+No API key is needed to explore coverage or preview sources. Full source
+lookup, including pagination and full JSON/CSV exports, requires a
+`region:query` key.
 
-An export is a JSON/CSV source manifest: what covers the region and where the
-data lives. Assets never downloads scientific data for you.
+## From a footprint to a source
 
-## Quick start
+- **Coverage tells you where to look.** Assets uses Multi-Order Coverage maps
+  (MOCs) to show published footprints and compare them at a shared HEALPix
+  resolution, the grid used to divide the sky into cells.
+- **Source evidence tells you what you can find.** Where the source mapping
+  supports it, results identify units such as survey tiles, image bricks, or
+  observations. Assets distinguishes exact matches from estimates and
+  archive-only leads, and flags truncated results. A footprint is not a
+  complete file inventory.
+- **A download plan tells you where to go next.** The JSON/CSV export is a
+  source manifest, not scientific data. Retrieve data from the original source
+  under its access policy.
 
-```bash
-npm ci
-npm run build      # artifacts, server and site
-npm start          # API + site on http://127.0.0.1:4180
-```
+## Contribute
 
-For development, run `npm run dev` (API on `:4180`) and `npm run dev:site`
-(Vite with HMR on `:5174`). `npm run validate` runs the full build and tests.
-Reverse lookup against Warehouse also needs `ASSETS_WAREHOUSE_ES_URL`; the
-public geometry catalog works without it.
+You don’t need to run the stack to help. Check [open issues](https://github.com/Astro-Survey-Atlas/Assets/issues)
+or [open an issue](https://github.com/Astro-Survey-Atlas/Assets/issues/new) with
+one of these starting points:
 
-## Data scope
+- **Report a confusing result.** Include the survey, release, sky region
+  (coordinates or HEALPix order and cell), and what you expected to see.
+- **Suggest a survey or a correction.** Link to an official public footprint,
+  archive, or release note, and explain what it adds or corrects.
+- **Improve the first run.** Clarify a label, polish a translation, or add a
+  reproducible example for a survey pair.
 
-29 surveys across 45 releases, with more than 100 published MOC layers. Live
-counts are at `GET /api/v1/status` and in the
-[survey directory](https://astro.assets.72602.space/surveys/).
+Read the [contributing guide](CONTRIBUTING.md) before opening a pull request.
+If Assets helped you find data, a GitHub star is a simple way to show support.
 
-| Survey | Native units | Status |
-| --- | --- | --- |
-| Euclid | Q1 MER Tiles, Q1_R1 frames, ERO targets | Q1 roster of 352 Tiles; ERO frames reach native order 10 (estimated) |
-| DESI | Tile candidates, official directories | Directories reachable; Tile mirror paths not yet verified |
-| Legacy Surveys | DR1–DR10 bricks | DR10 South matches the official 366,912-brick roster |
-| Gaia DR3 | `gaia_source` HEALPix partitions | Order-8 partitions locate source files, not sources |
-| HST | Observation IDs, `s_region`, MAST entrypoints | Bounded supplement; MAST owns products and access |
+## Develop and integrate
 
-These scopes are bounded and evidence-backed, not full archive inventories.
-Figures, dates and caveats: [docs/data-scope.md](docs/data-scope.md).
-
-## How it works
-
-```mermaid
-flowchart LR
-  W[Warehouse<br/>scans sources] -->|file and coverage evidence| A[Assets<br/>reviews, publishes, serves the sky UI]
-  A -->|Resource Package v3| X[Workspace<br/>user data]
-```
-
-Assets turns reviewed scan evidence into native MOCs, previews and query
-blocks, records a SHA-256 manifest, and publishes a version only after it is
-reviewed and verified on the site. Raw evidence stays in object storage and
-never reaches the browser. [Warehouse](https://github.com/Astro-Survey-Atlas/Warehouse)
-runs the scans; [Workspace](https://github.com/Astro-Survey-Atlas/Workspace)
-keeps user data and never writes it back to Assets.
-
-## API
-
-| Endpoint | Returns |
-| --- | --- |
-| `GET /api/v1/surveys`, `/products` | Survey metadata and product dossiers |
-| `GET /api/v1/coverage/catalog` | Layers, revisions and MOC pointers |
-| `GET /api/v1/coverage/surveys/{id}/healpix?order=4` | Paged public cells |
-| `POST /api/v1/coverage/overlap`, `/overlap/details` | Intersections and connected regions |
-| `POST /api/v1/coverage/reverse-lookup` | File, tile and entrypoint matches |
-| `GET /api/v1/openapi.json`, `/status` | OpenAPI document and service status |
-
-Anonymous use is a limited preview; full lookup, paging and export need a
-`region:query` API key. Try it at [/api-docs/](https://astro.assets.72602.space/api-docs/).
-
-## Releases
-
-Public data ships as versioned Resource Package v3 archives (MOCs, footprint
-projection, provenance) with a catalog manifest, listed at
-[/releases/](https://astro.assets.72602.space/releases/). Code and data are
-tagged separately: `code-vX.Y.Z` for code, `data-vX.Y.Z` pinning one immutable
-bundle by SHA-256. Git holds only small reviewable metadata; large files live
-in the object store.
-
-## Ground rules
-
-- No scientific data is downloaded on a user's behalf.
-- Known sources stay visible without a retrieval link; no file or URL is invented.
-- A MOC is published only if its decoded native order is at least 4.
-- CSST private data belongs to Workspace and never enters Assets.
-
-## Documentation
-
-| Topic | Document |
-| --- | --- |
-| Documentation index and retention | [docs/README.md](docs/README.md) |
-| Coverage recipes and publication | [docs/coverage-workflow.md](docs/coverage-workflow.md) |
-| API contracts | [docs/api-reference.md](docs/api-reference.md) |
-| Native-unit management | [docs/native-unit-management.md](docs/native-unit-management.md) |
-| Storage and evidence boundary | [docs/public-artifact-storage.md](docs/public-artifact-storage.md) |
-| Resource Package integration | [docs/resource-package-integration.md](docs/resource-package-integration.md) |
-| Project boundaries | [docs/architecture-boundary.md](docs/architecture-boundary.md) |
-| Current state and TODO | [HANDOFF.md](HANDOFF.md) |
-
-Deploy with the Helm chart under `charts/astro-survey-atlas-assets`.
-Only 72602 prod is maintained; see [HANDOFF](HANDOFF.md) for the release/version
-checklist and environment boundary. Inspect the actual release values and
-site/backend image overrides before any authorized upgrade; do not reuse old
-Dev commands as production instructions.
-
-## Repository map
-
-```
-server/     HTTP API, publication pipeline, native-unit management
-site/       Vite pages: home, atlas, surveys, releases, terms, docs, admin
-artifacts/  Reviewed registries, catalog projections, evidence index
-charts/     Helm chart
-docs/       Contracts, evidence records, research notes
-scripts/    Acquisition, build, validation, browser smokes
-test/       Node and Python tests
-```
+- **Code:** Use Node.js 22 or newer. Run `npm ci` and `npm run test:node:code`
+  for the focused Node.js checks used in CI. See the [contributing guide](CONTRIBUTING.md)
+  for the full test setup and [storage guide](docs/public-artifact-storage.md)
+  for runtime release data.
+- **API:** Start with the [interactive reference](https://astro.assets.72602.space/api-docs/)
+  or the [region lookup quickstart](docs/api-quickstart.md).
+- **Data:** Browse [versioned data releases](https://astro.assets.72602.space/releases/)
+  and check [coverage scope and limitations](docs/data-scope.md).
+- **Architecture:** Assets serves reviewed public coverage and source evidence;
+  [Warehouse](https://github.com/Astro-Survey-Atlas/Warehouse) runs source scans;
+  [Workspace](https://github.com/Astro-Survey-Atlas/Workspace) keeps user data.
+  See the [documentation index](docs/README.md) for workflows and contracts.
 
 ## License
 
-Apache License 2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE). Part of the
-[Astro Survey Atlas](https://github.com/Astro-Survey-Atlas) organization, not an
-Apache Software Foundation project.
+[Apache-2.0](LICENSE) · [Notices](NOTICE) · Part of
+[Astro Survey Atlas](https://github.com/Astro-Survey-Atlas).
