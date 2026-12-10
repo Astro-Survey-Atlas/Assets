@@ -18,8 +18,8 @@ the original archives.
    panel and enable **DESI DR1 spectra** and **Euclid ERO NISP H imaging**.
 2. Press <kbd>G</kbd> or choose **Overlap** to see where both footprints cover
    the same sky. Select a highlighted region to inspect it.
-3. Preview the sources for that region. Open an archive link to see what the
-   source makes available.
+3. Preview the sources for that region. Follow an archive link when one is
+   available.
 
 No API key is needed to explore coverage or preview sources. Full source
 lookup, including pagination and full JSON/CSV exports, requires a
