@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/public/icon_without_name_lon_web_dark.svg">
+  <img src="site/public/icon_without_name_lon_web.svg" alt="Astro Survey Atlas 标志" width="160">
+</picture>
+
 # Astro Survey Atlas · Assets
 
 **你关心的这片天区，哪些巡天覆盖了？数据又在哪里？**
@@ -9,7 +14,7 @@ Assets 是一个以**交互式 HEALPix 天球**为核心的开源图册。你可
 [巡天目录](https://astro.assets.72602.space/surveys/) ·
 [参与贡献](#参与贡献) · [English](README.md)
 
-[![天球图册展示 DESI 与 Euclid 的覆盖范围，并选中了一个天区单元](docs/images/home.png)](https://astro.assets.72602.space/atlas/)
+[![天球图册在四阶 HEALPix 天球上以不同颜色显示三项巡天的覆盖范围](docs/images/sky-atlas.jpg)](https://astro.assets.72602.space/atlas/)
 
 ## 试用示例：DESI 光谱与 Euclid 影像
 
