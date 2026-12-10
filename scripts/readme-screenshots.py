@@ -5,8 +5,8 @@
 
 Opens the dark atlas with DESI and Euclid at order 6. Read-only: it only opens a
 public page and toggles client-side layers; it never calls a write endpoint.
-Writes docs/images/home.capture.png so the committed, hand-taken home.png is
-never overwritten; rename it yourself if you want to replace the hero.
+Writes docs/images/home.capture.png without overwriting the committed hero.
+Review the capture and convert it to JPEG before replacing docs/images/sky-atlas.jpg.
 """
 from __future__ import annotations
 
