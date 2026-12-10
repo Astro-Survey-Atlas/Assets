@@ -1,132 +1,65 @@
 # Astro Survey Atlas · Assets
 
-**查看一片天区被哪些公开巡天覆盖、彼此在哪里重合，以及每个结果来自哪个档案。**
+**你关心的这片天区，哪些巡天覆盖了？数据又在哪里？**
 
-[![天球图册：DESI 与 Euclid 在 HEALPix 6 阶下的覆盖与锁定单元](docs/images/home.png)](https://astro.assets.72602.space/atlas/)
+Assets 是一个按天区查找公开天文数据的开源图册。你可以在同一个天球上
+比较不同巡天的覆盖范围，再从查询结果找到原始档案。
 
-[**打开天球图册**](https://astro.assets.72602.space/atlas/) ·
+[**打开在线天球图册**](https://astro.assets.72602.space/atlas/) ·
 [巡天目录](https://astro.assets.72602.space/surveys/) ·
-[API 参考](https://astro.assets.72602.space/api-docs/) ·
-[发布版本](https://astro.assets.72602.space/releases/)
+[参与贡献](#参与贡献) · [English](README.md)
 
-[English](README.md) · Apache-2.0 · Node ≥ 22
+[![天球图册展示 DESI 与 Euclid 的覆盖范围，并选中了一个天区单元](docs/images/home.png)](https://astro.assets.72602.space/atlas/)
 
----
+## 试一试：DESI 光谱与 Euclid 影像
 
-## 它能做什么
+1. 打开[天球图册](https://astro.assets.72602.space/atlas/)的图层面板，启用
+   **DESI DR1 光谱**和 **Euclid ERO NISP H 影像**。
+2. 按 <kbd>G</kbd> 或点「展开重合」，查看两个覆盖范围的交集。点选高亮区域查看详情。
+3. 预览这片天区的数据来源，打开原始档案入口查看可获取的数据。
 
-- **覆盖**：打开巡天图层，天球上显示它们真实的 HEALPix 单元。点选一个单元，
-  可以看到它的阶数、位置和背后的产品。
-- **重合**：打开两个以上巡天后按 <kbd>G</kbd>，在公共阶数下计算严格交集，
-  按连通区域逐个查看并导出。
-- **溯源**：每个结果都给出原生单元（Tile、brick、partition、target 或
-  observation ID）、来源快照哈希，以及精度是 `exact`、`estimated`、
-  `entrypoint-only` 还是 `truncated`。
+浏览覆盖范围和预览来源不需要 API Key。完整来源反查（包括翻页和导出完整的
+JSON/CSV 清单）需要带 `region:query` 权限的 Key。
 
-导出的是 JSON/CSV 来源清单：说明这片天区由什么覆盖、数据存放在哪里。
-Assets 不会代你下载科学数据。
+## 从覆盖范围找到数据来源
 
-## 快速开始
+- **覆盖范围告诉你去哪里找。** Assets 用多阶覆盖图（MOC）展示已发布的覆盖范围，
+  并在同一 HEALPix 网格分辨率下比较不同巡天。
+- **来源证据告诉你能找到什么。** 来源映射支持时，结果会给出巡天分块、图像砖块或
+  观测记录等单元。查询会区分精确匹配、估计结果和仅有档案入口的情况，并标注
+  截断结果。覆盖范围不等于完整文件清单。
+- **下载计划告诉你下一步去哪。** JSON/CSV 导出的是来源清单，不是科学数据。
+  请按原始档案的访问政策获取数据。
 
-```bash
-npm ci
-npm run build      # 构建 artifacts、后台与站点
-npm start          # 后台与站点，http://127.0.0.1:4180
-```
+## 参与贡献
 
-开发时运行 `npm run dev`（后台，`:4180`）和 `npm run dev:site`（带 HMR 的
-Vite，`:5174`）。`npm run validate` 执行完整构建与测试。Warehouse 反查还需要
-`ASSETS_WAREHOUSE_ES_URL`；没有它时公共几何目录照常可用。
+不用先在本地跑起来也能帮忙。可以[浏览现有问题](https://github.com/Astro-Survey-Atlas/Assets/issues)，
+也可以[新建 Issue](https://github.com/Astro-Survey-Atlas/Assets/issues/new)，从这些小事开始：
 
-## 数据范围
+- **反馈难懂的查询结果。** 附上巡天、数据版本、天区（坐标或 HEALPix 阶数和单元编号）
+  以及你预期看到的结果。
+- **推荐巡天或指出来源有误。** 提供官方公开覆盖图、档案或发布说明的链接，
+  说明它能补充或更正什么。
+- **让第一次使用更顺手。** 改进一个界面提示或翻译，或者补充一个可复现的巡天重合示例。
 
-共 29 个巡天、45 个 release，已发布 MOC 图层超过 100 个。实时数字见
-`GET /api/v1/status` 和[巡天目录](https://astro.assets.72602.space/surveys/)。
+提交 PR 前，请先读[贡献指南](CONTRIBUTING.md)。如果 Assets 帮你找到了数据，
+欢迎点个 Star 支持项目。
 
-| 巡天 | 原生单元 | 现状 |
-| --- | --- | --- |
-| Euclid | Q1 MER Tile、Q1_R1 帧、ERO target | Q1 清单 352 个 Tile；ERO 帧最高原生阶 10（estimated） |
-| DESI | Tile 候选、官方目录 | 目录可达；Tile 镜像路径尚未核验 |
-| Legacy Surveys | DR1–DR10 brick | DR10 South 与官方 366,912 个 brick 清单一致 |
-| Gaia DR3 | `gaia_source` HEALPix 分区 | O8 分区定位源文件，不代表天体分布 |
-| HST | Observation ID、`s_region`、MAST 入口 | 有界补充；产品与访问政策由 MAST 负责 |
+## 开发与集成
 
-这些范围有边界、有证据，但不是各档案的完整清单。数字、日期与限制见
-[docs/data-scope.md](docs/data-scope.md)。
-
-## 工作方式
-
-```mermaid
-flowchart LR
-  W[Warehouse<br/>扫描数据源] -->|文件与覆盖证据| A[Assets<br/>审核、发布、提供天球 UI]
-  A -->|Resource Package v3| X[Workspace<br/>用户数据]
-```
-
-Assets 把审核过的扫描证据生成原生 MOC、预览和查询块，记录 SHA-256 清单；
-版本只有经过审核并在网站上核验后才会发布。原始证据留在对象存储，不进入浏览器。
-[Warehouse](https://github.com/Astro-Survey-Atlas/Warehouse) 负责扫描；
-[Workspace](https://github.com/Astro-Survey-Atlas/Workspace) 保存用户数据，
-不会写回 Assets。
-
-## API
-
-| 端点 | 返回 |
-| --- | --- |
-| `GET /api/v1/surveys`、`/products` | 巡天元数据与产品 dossier |
-| `GET /api/v1/coverage/catalog` | 图层、revision 与 MOC 指针 |
-| `GET /api/v1/coverage/surveys/{id}/healpix?order=4` | 分页公共单元 |
-| `POST /api/v1/coverage/overlap`、`/overlap/details` | 交集与连通区域 |
-| `POST /api/v1/coverage/reverse-lookup` | 文件、tile 与入口匹配 |
-| `GET /api/v1/openapi.json`、`/status` | OpenAPI 文档与服务状态 |
-
-匿名访问只是有限预览；完整反查、翻页和导出需要 `region:query` API Key。
-在线试用：[/api-docs/](https://astro.assets.72602.space/api-docs/)。
-
-## 发布版本
-
-公共数据以版本化的 Resource Package v3 归档发布（MOC、footprint 投影、
-provenance）并附目录清单，列在 [/releases/](https://astro.assets.72602.space/releases/)。
-代码和数据分开打 tag：`code-vX.Y.Z` 对应代码，`data-vX.Y.Z` 按 SHA-256
-固定一个不可变的数据包。Git 只保存小型可审阅元数据，大文件在对象存储。
-
-## 基本原则
-
-- 不代用户下载科学数据。
-- 没有下载链接时，已知来源依然可见；不虚构文件或链接。
-- 只有解码后原生阶数不低于 4 的 MOC 才会发布。
-- CSST 私有数据属于 Workspace，不进入 Assets。
-
-## 文档
-
-| 主题 | 文档 |
-| --- | --- |
-| 文档索引与留存规则 | [docs/README.md](docs/README.md) |
-| 覆盖配方与发布 | [docs/coverage-workflow.md](docs/coverage-workflow.md) |
-| API 契约 | [docs/api-reference.md](docs/api-reference.md) |
-| 原生单元管理 | [docs/native-unit-management.md](docs/native-unit-management.md) |
-| 存储与证据边界 | [docs/public-artifact-storage.md](docs/public-artifact-storage.md) |
-| Resource Package 集成 | [docs/resource-package-integration.md](docs/resource-package-integration.md) |
-| 项目边界 | [docs/architecture-boundary.md](docs/architecture-boundary.md) |
-| 当前状态与待办 | [HANDOFF.md](HANDOFF.md) |
-
-部署使用 `charts/astro-survey-atlas-assets` 中的 Helm chart。目前仅维护 72602 prod，
-版本检查清单与环境边界见 [HANDOFF](HANDOFF.md)。经授权升级前先核对实际 release
-values 和 site/backend 镜像覆盖，不将旧 Dev 命令作为生产操作指令。
-
-## 仓库结构
-
-```
-server/     HTTP API、发布流水线、原生单元管理
-site/       Vite 页面：首页、天球、巡天、发布、条款、文档、管理台
-artifacts/  已审阅的注册表、目录投影、证据索引
-charts/     Helm chart
-docs/       契约、证据记录、研究笔记
-scripts/    采集、构建、校验、浏览器测试
-test/       Node 与 Python 测试
-```
+- **代码：** 使用 Node.js 22 或更高版本。运行 `npm ci` 和 `npm run test:node:code`
+  可执行 CI 中的部分 Node.js 检查。完整测试见[贡献指南](CONTRIBUTING.md)，
+  本地运行所需的发布数据见[存储指南](docs/public-artifact-storage.md)。
+- **API：** 看[在线接口文档](https://astro.assets.72602.space/api-docs/)或
+  [天区反查快速开始](docs/api-quickstart.md)。
+- **数据：** 查看[数据包发布版本](https://astro.assets.72602.space/releases/)及
+  [数据覆盖范围与限制](docs/data-scope.md)。
+- **架构：** Assets 发布经审阅的公开覆盖和来源证据；
+  [Warehouse](https://github.com/Astro-Survey-Atlas/Warehouse) 扫描来源；
+  [Workspace](https://github.com/Astro-Survey-Atlas/Workspace) 保存用户数据。
+  工作流程与接口契约见[文档索引](docs/README.md)。
 
 ## 许可证
 
-Apache License 2.0，见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)。本项目属于
-[Astro Survey Atlas](https://github.com/Astro-Survey-Atlas) 组织，不是 Apache
-Software Foundation 项目。
+[Apache-2.0](LICENSE) · [声明](NOTICE) ·
+[Astro Survey Atlas](https://github.com/Astro-Survey-Atlas) 项目之一。
