@@ -43,7 +43,7 @@
   独有门禁迁到对应契约。四巡天 MVP 已于 2026-10-04 结束，其行为契约并入覆盖/API/原生指南。
   历史四巡天 O4 七-cell 场景的 22,772 条验收不代表全巡天库存完整；需要复验时从 Git
   取原始产品选择与分页范围，不能只复用数字。
-- `images/home.png` 是中英文 README 使用的用户截图，保留。页面运行素材、logo 与
+- `images/sky-atlas.jpg` 是中英文 README 使用的在线天球截图，保留。页面运行素材、logo 与
   许可证不是旧回归截图，不能按“无 Markdown 引用”删除。
 - `.tmp-screens/cur/` 是可丢弃的本地旧浏览器截图；v3 mockup 仍是设计基线，不随之删除。
 - 修改被 release-manifest 收录的指南后，按 [存储说明](public-artifact-storage.md) 重建

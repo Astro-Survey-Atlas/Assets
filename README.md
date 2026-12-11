@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/public/icon_without_name_lon_web_dark.svg">
+  <img src="site/public/icon_without_name_lon_web.svg" alt="Astro Survey Atlas logo" width="160">
+</picture>
+
 # Astro Survey Atlas · Assets
 
 **Which surveys cover your patch of sky, and where can you find their data?**
@@ -10,7 +15,7 @@ trace a selected region back to its source archives.
 [Survey directory](https://astro.assets.72602.space/surveys/) ·
 [Contribute](#contribute) · [中文](README.cn.md)
 
-[![Sky Atlas showing DESI and Euclid footprints on a globe, with a sky cell selected](docs/images/home.png)](https://astro.assets.72602.space/atlas/)
+[![Sky Atlas showing three survey footprints in different colors on an order 4 HEALPix globe](docs/images/sky-atlas.jpg)](https://astro.assets.72602.space/atlas/)
 
 ## Try an example: DESI spectra + Euclid images
 
