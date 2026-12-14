@@ -8,6 +8,8 @@
     "node": ">=22"
   },
   "scripts": {
+    "badges:build": "python3 scripts/build_badges.py",
+    "badges:check": "python3 scripts/build_badges.py --check",
     "catalog:build": "tsx scripts/build-release-manifest.ts",
     "release:package": "tsx scripts/release-archive.ts package",
     "release:upload": "tsx scripts/release-archive.ts upload",
