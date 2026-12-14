@@ -1,11 +1,23 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="site/public/icon_without_name_lon_web_dark.svg">
-  <img src="site/public/icon_without_name_lon_web.svg" alt="Astro Survey Atlas 标志" width="160">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="site/public/icon_without_name_lon_web_dark.svg">
+    <img src="site/public/icon_without_name_lon_web.svg" alt="Astro Survey Atlas 标志" width="160">
+  </picture>
+</p>
 
 # Astro Survey Atlas · Assets
 
 **你关心的这片天区，哪些巡天覆盖了？数据又在哪里？**
+
+<!-- 徽章数字来自 docs/badges/*.json，数据变化后运行 npm run badges:build 重新生成。 -->
+[![Sky Atlas: live](https://img.shields.io/badge/SKY%20ATLAS-LIVE-0b7285?style=for-the-badge&labelColor=090d10&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI%2BCiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiBmaWxsPSIjMDkwZDEwIi8%2BCiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzU1ZWNkMCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtZGFzaGFycmF5PSI0MiAxOCIvPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjE0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmMmNmNjIiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmODQ2ZiIgc3Ryb2tlLXdpZHRoPSIyIi8%2BCjwvc3ZnPgo%3D)](https://astro.assets.72602.space/atlas/)
+[![HEALPix: NESTED · ICRS](https://img.shields.io/badge/HEALPix-NESTED%20%C2%B7%20ICRS-5b21b6?style=for-the-badge&labelColor=090d10)](docs/moc-core-contract.md)
+[![Coverage: MOC](https://img.shields.io/badge/COVERAGE-MOC-0e7490?style=for-the-badge&labelColor=090d10)](docs/coverage-workflow.md)
+[![Surveys](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Flicoricechen0113%2FAssets%2Fmain%2Fdocs%2Fbadges%2Fsurveys.json&style=for-the-badge)](https://astro.assets.72602.space/surveys/)
+[![Layers](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Flicoricechen0113%2FAssets%2Fmain%2Fdocs%2Fbadges%2Flayers.json&style=for-the-badge)](docs/coverage-workflow.md)
+[![Export: manifest, not data](https://img.shields.io/badge/EXPORT-MANIFEST%2C%20NOT%20DATA-d97706?style=for-the-badge&labelColor=090d10)](docs/data-scope.md)
+[![API: region:query](https://img.shields.io/badge/API-REGION%3AQUERY-334155?style=for-the-badge&labelColor=090d10)](https://astro.assets.72602.space/api-docs/)
+[![License: Apache-2.0](https://img.shields.io/badge/LICENSE-APACHE--2.0-16a34a?style=for-the-badge&labelColor=090d10)](LICENSE)
 
 Assets 是一个以**交互式 HEALPix 天球**为核心的开源图册。你可以逐个天区单元
 比较公开巡天的覆盖范围，查看它们在哪里重合，再追溯到原始档案。
